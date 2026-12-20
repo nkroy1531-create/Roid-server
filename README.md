@@ -4,7 +4,7 @@
 
 ### App me kya hai
 - ✅ 14 grammar chapters ke MCQ test — hazaaron sawal, har baar naye, Easy / Medium / Hard
-- ✅ PYQ style 25 sawal aur Model Paper 50 sawal wale test
+- ✅ 525 asal PYQ/Model sawal (2018-2025 papers + Model Papers) aur Latest Model Paper 2027 ke sawal, alag PYQ & Model tab me
 - ✅ Har sawal ka Solution, explanation ke saath
 - ✅ Grammar Class me har chapter ke notes (30 page PDF)
 - ✅ 3 language — **English, Hinglish aur हिन्दी (Devanagari)**
