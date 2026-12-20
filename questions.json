@@ -1,0 +1,80 @@
+[
+  {
+    "correct": 0,
+    "difficulty": "Medium",
+    "explanation": "'University' ki shuruaat 'yoo' sound se hoti hai (consonant sound), isliye 'an' nahi, 'a' aayega.",
+    "options": [
+      "a",
+      "an",
+      "the",
+      "no article"
+    ],
+    "question": "Choose the correct article: He is ___ university student.",
+    "topic": "Article"
+  },
+  {
+    "correct": 2,
+    "difficulty": "Easy",
+    "explanation": "'Good at' fixed pair hai — kisi subject/skill me achha hone ke liye 'at' lagta hai.",
+    "options": [
+      "in",
+      "on",
+      "at",
+      "for"
+    ],
+    "question": "Choose the correct preposition: She is good ___ English.",
+    "topic": "Preposition"
+  },
+  {
+    "correct": 0,
+    "difficulty": "Medium",
+    "explanation": "'By next year' future me complete ho chuka kaam dikhata hai, isliye Future Perfect: will have completed.",
+    "options": [
+      "will have completed",
+      "complete",
+      "completed",
+      "am completing"
+    ],
+    "question": "Choose the correct tense: By next year, I ___ my course.",
+    "topic": "Tense"
+  },
+  {
+    "correct": 1,
+    "difficulty": "Easy",
+    "explanation": "Past simple (wrote) ka passive: was/were + V3 (written). Isliye 'A letter was written by her.'",
+    "options": [
+      "A letter is written by her.",
+      "A letter was written by her.",
+      "A letter has written by her.",
+      "A letter wrote by her."
+    ],
+    "question": "Choose the passive voice of: She wrote a letter.",
+    "topic": "Voice"
+  },
+  {
+    "correct": 1,
+    "difficulty": "Medium",
+    "explanation": "'Candid' matlab saaf-saaf sach bolne wala, yani 'frank'.",
+    "options": [
+      "dishonest",
+      "frank",
+      "clever",
+      "proud"
+    ],
+    "question": "Choose the synonym of 'candid'.",
+    "topic": "Synonyms"
+  },
+  {
+    "correct": 1,
+    "difficulty": "Medium",
+    "explanation": "'Neither of' ke baad singular verb aata hai, isliye 'is'.",
+    "options": [
+      "are",
+      "is",
+      "were",
+      "have"
+    ],
+    "question": "Choose the correct verb: Neither of the boys ___ present today.",
+    "topic": "Subject-Verb Agreement"
+  }
+]
