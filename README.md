@@ -1,5 +1,14 @@
 # 📱 ROID — Bihar Board Class 12 English Grammar App
 
+## ⬇️⬇️⬇️ APK Download — YAHAN DABAO ⬇️⬇️⬇️
+
+### 👉👉 [ROID-Grammar.apk Download Karo](https://github.com/nkroy1531-create/Roid-server/releases/download/v9.0/ROID-Grammar.apk) 👈👈
+
+Download ke baad neeche wali guide dekh kar install karo. Sirf 2 minute lagega.
+
+---
+
+
 **ROID** ek free Android app hai Bihar Board Class 12 ke students ke liye — English Grammar ke MCQ test, notes aur district ranking, sab ek hi app me.
 
 ### App me kya hai
@@ -14,15 +23,6 @@
 
 ---
 
-## ⬇️ APK Download
-
-### 👉 [ROID-Grammar.apk Download Karo](https://github.com/nkroy1531-create/Roid-server/releases/download/v9.0/ROID-Grammar.apk)
-
-Download ke baad neeche wali guide dekh kar install karo. Sirf 2 minute lagega.
-
-> 🎬 Video guide: [ROID-Install-Guide.mp4](guide/ROID-Install-Guide.mp4) · 📄 PDF guide: [ROID-Install-Guide.pdf](guide/ROID-Install-Guide.pdf)
-
----
 
 ## 📖 Install Guide — Step by Step
 
