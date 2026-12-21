@@ -4,6 +4,7 @@
 
 ### App me kya hai
 - ✅ 14 grammar chapters ke MCQ test — hazaaron sawal, har baar naye, Easy / Medium / Hard
+- ✅ Hindi Grammar bhi — 16 chapters, chapter-wise MCQ, 263 asal Hindi PYQ/Model sawal, Hindi notes PDF
 - ✅ 525 asal PYQ/Model sawal (2018-2025 papers + Model Papers) aur Latest Model Paper 2027 ke sawal, alag PYQ & Model tab me
 - ✅ Har sawal ka Solution, explanation ke saath
 - ✅ Grammar Class me har chapter ke notes (30 page PDF)
@@ -15,7 +16,7 @@
 
 ## ⬇️ APK Download
 
-### 👉 [ROID-Grammar.apk Download Karo](https://github.com/nkroy1531-create/Roid-server/releases/download/v8.0/ROID-Grammar.apk)
+### 👉 [ROID-Grammar.apk Download Karo](https://github.com/nkroy1531-create/Roid-server/releases/download/v9.0/ROID-Grammar.apk)
 
 Download ke baad neeche wali guide dekh kar install karo. Sirf 2 minute lagega.
 
