@@ -1,6 +1,6 @@
 {
-  "versionCode": 9,
-  "versionName": "9.0",
-  "apkUrl": "https://github.com/nkroy1531-create/Roid-server/releases/download/v9.0/ROID-Grammar.apk",
-  "notes": "Hindi Grammar ke 3 naye tab, notes ka naya sundar design, profile photo aur app ke andar update system."
+  "versionCode": 10,
+  "versionName": "10.0",
+  "apkUrl": "https://github.com/nkroy1531-create/Roid-server/releases/download/v10.0/ROID-Grammar.apk",
+  "notes": "Profile tab fix — ab Profile hamesha neeche dikhega, scroll nahi karna padega."
 }
