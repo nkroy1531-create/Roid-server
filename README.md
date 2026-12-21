@@ -6,6 +6,9 @@
 
 Download ke baad neeche wali guide dekh kar install karo. Sirf 2 minute lagega.
 
+> 🎬 **Install video (Hindi me, 1 minute):** [ROID-Install-Video-Hindi.mp4](guide/ROID-Install-Video-Hindi.mp4) — Play Protect roke to video dekho
+
+
 ---
 
 
