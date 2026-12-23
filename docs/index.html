@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROID — Bihar Board Class 12 Grammar App | English + Hindi, PYQ, Ranking</title>
+<meta name="description" content="ROID: Bihar Board Class 12 English + Hindi Grammar app. 788 real PYQ & Model Paper questions, hazaron MCQ practice, district ranking, notes PDF. Free download.">
+<link rel="icon" href="logo.png">
+<style>
+:root{--orange:#FF7A00;--cream:#FFF7EC;--ink:#0F1115;--muted:#5b6068;--glass:rgba(255,255,255,.65);--border:rgba(15,17,21,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;background:linear-gradient(160deg,#FFF7EC,#FFE9D2 45%,#F9FAFB);color:var(--ink);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:10px;z-index:50;margin:10px auto 0;max-width:1080px;padding:0 18px}
+.nav{display:flex;align-items:center;gap:14px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:22px;padding:10px 16px;box-shadow:0 10px 30px rgba(255,122,0,.12)}
+.nav img{width:40px;height:40px;border-radius:11px}
+.brand{font-weight:800;font-size:20px;letter-spacing:.5px}
+.brand span{color:var(--orange)}
+.nav nav{margin-left:auto;display:flex;gap:16px;font-size:14px;font-weight:600}
+.nav nav a{text-decoration:none;color:var(--muted)}
+.nav nav a:hover{color:var(--orange)}
+.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:800;text-decoration:none;padding:13px 26px;border-radius:16px;box-shadow:0 10px 24px rgba(255,122,0,.35);border:none;cursor:pointer;font-size:16px}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost{background:rgba(255,255,255,.7);color:var(--ink);box-shadow:none;border:1px solid var(--border)}
+.btn.small{padding:9px 18px;font-size:14px;border-radius:12px}
+.hero{text-align:center;padding:56px 0 30px}
+.hero img.logo{width:118px;height:118px;border-radius:28px;box-shadow:0 18px 40px rgba(255,122,0,.3)}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.12;margin:20px 0 10px}
+.hero h1 span{color:var(--orange)}
+.hero p{color:var(--muted);font-size:clamp(15px,2.6vw,19px);max-width:640px;margin:0 auto 26px}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.badges{margin-top:18px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:13px;font-weight:700}
+.badges span{background:rgba(255,255,255,.75);border:1px solid var(--border);padding:6px 12px;border-radius:999px}
+section{padding:38px 0}
+h2{font-size:clamp(24px,4.5vw,34px);text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:22px;padding:22px;box-shadow:0 8px 24px rgba(15,17,21,.05)}
+.card .ic{font-size:30px;margin-bottom:10px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:14.5px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.shots figure{background:var(--glass);border:1px solid var(--border);border-radius:22px;padding:14px;text-align:center}
+.shots img{width:100%;border-radius:14px}
+.shots figcaption{color:var(--muted);font-size:13px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.rank-num{font-weight:800;color:var(--orange);width:44px}
+.xp{font-weight:800;text-align:right}
+.note{color:var(--muted);font-size:13.5px;text-align:center;margin-top:12px}
+details{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin-top:8px;font-size:14.5px}
+.steps{counter-reset:s;display:grid;gap:12px;max-width:680px;margin:0 auto}
+.step{display:flex;gap:14px;background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:16px 18px}
+.step b.n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center}
+.step p{color:var(--muted);font-size:14.5px}
+.step p b{color:var(--ink)}
+.warn{background:#FFF1E0;border:1px solid #FFD9B0;border-radius:16px;padding:16px 18px;max-width:680px;margin:16px auto 0;font-size:14.5px}
+.auth{max-width:420px;margin:0 auto}
+.auth label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+.auth input{width:100%;padding:13px 14px;border-radius:13px;border:1px solid var(--border);font-size:15px;background:rgba(255,255,255,.85)}
+.auth .btn{width:100%;margin-top:18px}
+.auth .switch{text-align:center;margin-top:14px;font-size:14px;color:var(--muted)}
+.auth .switch a{color:var(--orange);font-weight:700;cursor:pointer;text-decoration:none}
+.msg{margin-top:14px;font-size:14px;text-align:center;min-height:20px}
+.msg.err{color:#c0392b}.msg.ok{color:#1e8449}
+#userbox{display:none;text-align:center}
+#userbox .avatar{width:64px;height:64px;border-radius:50%;background:var(--orange);color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:14px}
+footer .flinks{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;font-weight:700}
+footer a{text-decoration:none}
+footer a:hover{color:var(--orange)}
+@media(max-width:640px){.nav nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<img src="logo.png" alt="ROID logo"><div class="brand">ROID<span>.</span></div>
+<nav><a href="#features">Features</a><a href="#sections">Sections</a><a href="#ranking">Ranking</a><a href="#install">Install</a><a href="#faq">FAQ</a></nav>
+<a class="btn small" href="https://github.com/nkroy1531-create/Roid-server/releases/download/v12.0/ROID-Grammar.apk">⬇ Download</a>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+<img class="logo" src="logo.png" alt="ROID app logo">
+<h1>Bihar Board Grammar,<br><span>ab phone par.</span></h1>
+<p>Class 12 English + Hindi Grammar — real PYQ aur Model Paper questions, hazaron MCQ practice, notes aur apne jile ki ranking. Sab free, bina login ke shuru karo.</p>
+<div class="cta">
+<a class="btn" href="https://github.com/nkroy1531-create/Roid-server/releases/download/v12.0/ROID-Grammar.apk">⬇ ROID App Download Karo (Free)</a>
+<a class="btn ghost" href="#ranking">🏆 Ranking Dekho</a>
+</div>
+<div class="badges"><span>📚 788 PYQ + Model</span><span>🎯 95,000+ MCQ Practice</span><span>🏆 38 Jile Ranking</span><span>🌙 Dark Mode</span><span>🇮🇳 3 Bhasha</span></div>
+</div>
+
+<section id="features"><h2>App mein kya-kya hai</h2><p class="sub">Board exam ke liye jo chahiye, sab ek jagah — bina bakwaas ke.</p>
+<div class="grid">
+<div class="card"><div class="ic">📝</div><h3>Real PYQ &amp; Model Papers</h3><p>English 525 + Hindi 263 = 788 asli Bihar Board previous-year aur model paper questions, jawab check kiye hue. Latest Model Paper 2027 bhi shamil.</p></div>
+<div class="card"><div class="ic">🎯</div><h3>Hazaron MCQ Practice</h3><p>English aur Hindi dono mein chapter-wise test — Easy, Medium, Hard. Wahi question baar-baar nahi aata, timer ke saath asli exam wala mahaul.</p></div>
+<div class="card"><div class="ic">🏆</div><h3>Jila + Bihar Ranking</h3><p>Apne jile ke 38 jilon mein se apna jila chuno aur dekho tum kahan khade ho. Bronze se Grandmaster (50,000 XP) tak ke rank.</p></div>
+<div class="card"><div class="ic">📖</div><h3>Grammar Class + Notes</h3><p>Har chapter ke notes — definition, example aur solved questions, PDF mein bhi. English, Hinglish aur Hindi, teeno bhasha mein.</p></div>
+<div class="card"><div class="ic">🔥</div><h3>Streak &amp; 33 Achievements</h3><p>Roz practice karo, streak banao, achievements unlock karo. Shaam ko mazedaar reminder bhi aata hai.</p></div>
+<div class="card"><div class="ic">🌙</div><h3>Dark Mode + Sundar Design</h3><p>Liquid Glass design, Light/Dark/System theme, aur update app khulte hi khud dikh jata hai — dobara download ka jhanjhat nahi.</p></div>
+</div></section>
+
+<section><h2>App kaisa dikhta hai</h2><p class="sub">Home, Rank aur Profile — saaf-suthra design, raat ke liye dark mode bhi.</p>
+<div class="shots">
+<figure><img src="app-preview.webp" alt="ROID app light mode preview"><figcaption>Light mode — Home, Rank, Profile</figcaption></figure>
+<figure><img src="app-dark.webp" alt="ROID app dark mode preview"><figcaption>Dark mode — raat ko padhne ke liye</figcaption></figure>
+</div></section>
+
+<section id="sections"><h2>Sections ek nazar mein</h2><p class="sub">Neeche sirf 4 section — Home, Rank, Achievement, Profile. Baaki sab Home se.</p>
+<div class="grid">
+<div class="card"><div class="ic">🇬🇧</div><h3>English Grammar</h3><p>Article, Tense, Voice, Narration, Modals, Preposition, Synthesis, Phrasal Verbs aur baaki saare board topics — MCQ Test, Grammar Class, Solution.</p></div>
+<div class="card"><div class="ic">🇮🇳</div><h3>Hindi Grammar</h3><p>16 chapter — Sandhi, Samas, Muhavare, Vachya aur baaki. Hindi MCQ Test, Hindi PYQ &amp; Model, Hindi Grammar Class alag se.</p></div>
+<div class="card"><div class="ic">📄</div><h3>PYQ &amp; Model Papers</h3><p>Sirf asli paper ke question, saal aur source ke saath. Theory se alag rakha hai taaki pata chale board mein sach mein kya aata hai.</p></div>
+<div class="card"><div class="ic">👤</div><h3>Profile &amp; Support</h3><p>Naam, school, jila, photo, theme — aur Support mein seedha email aur Instagram chat ka link.</p></div>
+</div></section>
+
+<section id="ranking"><h2>🏆 Live Ranking — Poora Bihar</h2><p class="sub">Ye asli students hain jo abhi ROID par practice kar rahe hain. App download karo aur is list mein apna naam lao!</p>
+<div class="card" style="max-width:720px;margin:0 auto">
+<table><thead><tr><th>#</th><th>Student</th><th>Jila</th><th style="text-align:right">XP</th></tr></thead>
+<tbody id="rankbody"><tr><td colspan="4" style="text-align:center;color:var(--muted)">Ranking load ho rahi hai…</td></tr></tbody></table>
+</div>
+<p class="note" id="ranknote"></p></section>
+
+<section id="login"><h2>Login / Sign Up</h2><p class="sub">Website par account banao — aage chal kar tumhari progress yahan bhi dikhegi. App bina login ke bhi poora chalta hai.</p>
+<div class="card auth">
+<div id="authform">
+<label>Email</label><input id="email" type="email" placeholder="tumhara@email.com" autocomplete="email">
+<label>Password</label><input id="password" type="password" placeholder="Kam se kam 6 akshar" autocomplete="current-password">
+<button class="btn" id="authbtn" onclick="doAuth()">Login Karo</button>
+<div class="switch" id="authswitch">Naya account hai? <a onclick="toggleMode()">Sign Up karo</a></div>
+<div class="msg" id="authmsg"></div>
+</div>
+<div id="userbox">
+<div class="avatar" id="avatar">R</div>
+<h3 id="username">Welcome!</h3>
+<p style="color:var(--muted);font-size:14px" id="useremail"></p>
+<button class="btn ghost" style="margin-top:16px" onclick="doLogout()">Logout</button>
+</div>
+</div></section>
+
+<section id="install"><h2>Install kaise karein</h2><p class="sub">2 minute lagega. Play Protect rokega to ghabrana mat — neeche wala step dhyaan se padho.</p>
+<div class="steps">
+<div class="step"><b class="n">1</b><p><b>Download button dabao</b> — upar wala narangi button. APK file (2.1 MB) download hogi.</p></div>
+<div class="step"><b class="n">2</b><p>Download hui file par tap karo. Phone puche to <b>"Install" / "Allow"</b> karo.</p></div>
+<div class="step"><b class="n">3</b><p>Play Protect "Blocked" bole to <b>OK mat dabao</b> — pehle <b>"More details"</b> dabao, phir <b>"Install anyway"</b>, phir <b>"Install without scanning"</b>.</p></div>
+<div class="step"><b class="n">4</b><p>App kholo, apna <b>naam, school aur jila</b> bharo — bas, practice shuru! Login ki zaroorat nahi.</p></div>
+</div>
+<div class="warn">⚠️ <b>Play Protect kyun rokta hai?</b> ROID Play Store par nahi hai (wahan paisa lagta hai), isliye Android har bahar wale app ko pehle rokta hai. Ye app Bihar ke hi ek student ne banaya hai, koi virus nahi hai. Phir bhi shak ho to Instagram par message karke puch lo.</div>
+</section>
+
+<section id="faq"><h2>Aksar puche jaane wale sawaal</h2><p class="sub"></p>
+<details><summary>Kya ROID sach mein free hai?</summary><p>Haan, poora free hai. Koi paisa, koi premium nahi. Download karo aur padho.</p></details>
+<details><summary>Login karna padega kya?</summary><p>Nahi. App pehli baar kholne par sirf naam, school aur jila mangta hai — ranking ke liye. Website wala login alag hai, wo tumhari marzi hai.</p></details>
+<details><summary>PYQ wale question asli hain?</summary><p>Haan. PYQ &amp; Model section mein sirf asli Bihar Board paper aur model paper ke question hain, saal ke saath. Practice wale MCQ alag section mein hain.</p></details>
+<details><summary>Update kaise milega?</summary><p>Naya version aane par app khulte hi khud dikh jayega — ek tap Update, ek tap Install. Tumhara XP aur ranking safe rahega.</p></details>
+<details><summary>Mera data kahan jata hai?</summary><p>Ranking ke liye sirf naam, school, jila aur score server par jata hai. Photo sirf tumhare phone mein rehti hai, kahin upload nahi hoti.</p></details>
+<details><summary>Kuch galat mile ya sujhav ho to?</summary><p>Neeche Support mein email aur Instagram hai — message karo, jawab milega.</p></details>
+</section>
+
+<section id="support"><h2>Support / Sampark</h2><p class="sub">Koi dikkat, sawaal ya sujhav — seedha baat karo.</p>
+<div class="grid" style="max-width:720px;margin:0 auto">
+<div class="card" style="text-align:center"><div class="ic">📸</div><h3>Instagram</h3><p><a href="https://instagram.com/roid.app.official" style="color:var(--orange);font-weight:700;text-decoration:none">@roid.app.official</a><br>DM karo, yahi sabse tez jawab milega.</p></div>
+<div class="card" style="text-align:center"><div class="ic">✉️</div><h3>Email</h3><p><a href="mailto:nkroy1531@gmail.com?subject=ROID%20Support" style="color:var(--orange);font-weight:700;text-decoration:none">nkroy1531@gmail.com</a><br>Subject mein "ROID Support" likhna.</p></div>
+</div></section>
+</div>
+
+<footer><div class="wrap">
+<div class="flinks"><a href="https://github.com/nkroy1531-create/Roid-server/releases/download/v12.0/ROID-Grammar.apk">⬇ Download</a><a href="https://instagram.com/roid.app.official">Instagram</a><a href="mailto:nkroy1531@gmail.com">Email</a><a href="#faq">FAQ</a></div>
+<p>ROID — Bihar Board Class 12 Grammar App<br>Begusarai, Bihar ke ek student ke dwara, students ke liye. ❤️</p>
+</div></footer>
+
+<script>
+var FB={projectId:"roid-app",apiKey:"AIzaSyDhWj3tjgbcnkigjJDv7xDVqLbIpwvbLNw"};
+/* ---- Live ranking (Firestore REST, wahi data jo app dikhata hai) ---- */
+function fv(v){if(!v)return"";if(v.stringValue!==undefined)return v.stringValue;if(v.integerValue!==undefined)return v.integerValue;if(v.doubleValue!==undefined)return v.doubleValue;return"";}
+fetch("https://firestore.googleapis.com/v1/projects/"+FB.projectId+"/databases/(default)/documents:runQuery?key="+FB.apiKey,{
+method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({structuredQuery:{from:[{collectionId:"users"}],orderBy:[{field:{fieldPath:"xp"},direction:"DESCENDING"}],limit:10}})
+}).then(function(r){return r.json();}).then(function(rows){
+var tb=document.getElementById("rankbody");var html="";var n=0;
+(rows||[]).forEach(function(row){if(!row.document)return;var f=row.document.fields||{};n++;
+var medal=n===1?"🥇":n===2?"🥈":n===3?"🥉":n;
+html+="<tr><td class='rank-num'>"+medal+"</td><td><b>"+esc(fv(f.name)||"Student")+"</b><br><span style='color:var(--muted);font-size:13px'>"+esc(fv(f.school))+"</span></td><td>"+esc(fv(f.district))+"</td><td class='xp'>"+esc(fv(f.xp))+" XP</td></tr>";});
+tb.innerHTML=html||"<tr><td colspan='4' style='text-align:center;color:var(--muted)'>Abhi ranking khaali hai — pehle tum bano!</td></tr>";
+document.getElementById("ranknote").textContent="Live data — app mein practice karte hi yahan badal jata hai.";
+}).catch(function(){document.getElementById("rankbody").innerHTML="<tr><td colspan='4' style='text-align:center;color:var(--muted)'>Ranking abhi load nahi ho payi. App mein dekho!</td></tr>";});
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+/* ---- Login / Logout (Firebase Auth REST) ---- */
+var mode="login";
+function toggleMode(){mode=(mode==="login")?"signup":"login";
+document.getElementById("authbtn").textContent=mode==="login"?"Login Karo":"Account Banao";
+document.getElementById("authswitch").innerHTML=mode==="login"?'Naya account hai? <a onclick="toggleMode()">Sign Up karo</a>':'Pehle se account hai? <a onclick="toggleMode()">Login karo</a>';
+setMsg("","");}
+function setMsg(t,cls){var m=document.getElementById("authmsg");m.textContent=t;m.className="msg "+cls;}
+function doAuth(){
+var email=document.getElementById("email").value.trim(),pass=document.getElementById("password").value;
+if(!email||pass.length<6){setMsg("Sahi email aur kam se kam 6 akshar ka password dalo.","err");return;}
+var url="https://identitytoolkit.googleapis.com/v1/accounts:"+(mode==="login"?"signInWithPassword":"signUp")+"?key="+FB.apiKey;
+setMsg("Ek minute…","");
+fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,password:pass,returnSecureToken:true})})
+.then(function(r){return r.json();}).then(function(d){
+if(d.idToken){localStorage.setItem("roid_user",JSON.stringify({email:d.email,token:d.idToken}));showUser(d.email);}
+else{var e=(d.error&&d.error.message)||"";
+setMsg(e.indexOf("EMAIL_EXISTS")>=0?"Ye email pehle se hai — Login karo.":
+e.indexOf("INVALID")>=0||e.indexOf("NOT_FOUND")>=0?"Email ya password galat hai.":
+e.indexOf("OPERATION_NOT_ALLOWED")>=0?"Login abhi chalu nahi hua hai, jald aayega. App bina login ke chalta hai!":
+"Kuch gadbad hui, dobara try karo.","err");}
+}).catch(function(){setMsg("Internet check karke dobara try karo.","err");});}
+function showUser(email){document.getElementById("authform").style.display="none";
+var ub=document.getElementById("userbox");ub.style.display="block";
+document.getElementById("useremail").textContent=email;
+document.getElementById("avatar").textContent=(email[0]||"R").toUpperCase();
+document.getElementById("username").textContent="Welcome, "+email.split("@")[0]+"! 🎉";}
+function doLogout(){localStorage.removeItem("roid_user");
+document.getElementById("userbox").style.display="none";
+document.getElementById("authform").style.display="block";setMsg("Logout ho gaya. Phir milenge!","ok");}
+try{var saved=JSON.parse(localStorage.getItem("roid_user")||"null");if(saved&&saved.email)showUser(saved.email);}catch(e){}
+</script>
+</body>
+</html>
