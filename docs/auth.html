@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROID Login</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#0f1115;color:#f9fafb;
+       display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}
+  .box{text-align:center;padding:24px;max-width:340px}
+  h1{font-size:28px;margin:0 0 8px} p{color:#b8bec9;line-height:1.5}
+  a.btn{display:inline-block;margin-top:16px;background:#ff7a00;color:#fff;
+        padding:14px 28px;border-radius:28px;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>ROID</h1>
+  <p id="msg">Login ho gaya! ROID app khul raha hai...</p>
+  <a class="btn" id="open" href="#">ROID App Kholo</a>
+</div>
+<script>
+// Google OAuth redirect yahan aata hai: #id_token=...&...
+// Token ko turant app deep link (roid://auth) se bhej do.
+// Token is page par save nahi hota, kahin bheja nahi jata — sirf app ko.
+(function () {
+  var hash = window.location.hash || "";
+  var m = hash.match(/id_token=([^&]+)/);
+  var msg = document.getElementById("msg");
+  var btn = document.getElementById("open");
+  if (m) {
+    var link = "roid://auth#id_token=" + m[1];
+    btn.href = link;
+    // URL se token saaf kar do taaki history me na rahe
+    try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
+    setTimeout(function () { window.location.href = link; }, 400);
+  } else {
+    msg.textContent = "Login pura nahi hua. ROID app me jaakar phir try karo.";
+    btn.href = "roid://auth";
+    btn.textContent = "ROID App Kholo";
+  }
+})();
+</script>
+</body>
+</html>

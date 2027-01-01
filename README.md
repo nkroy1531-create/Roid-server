@@ -1,8 +1,8 @@
-# 📱 ROID — Bihar Board Class 12 English Grammar App
+# 📱 ROID — Bihar Board Class 10 + 12 Revision App
 
 ## ⬇️⬇️⬇️ APK Download — YAHAN DABAO ⬇️⬇️⬇️
 
-### 👉👉 [ROID-Grammar.apk Download Karo](https://github.com/nkroy1531-create/Roid-server/releases/download/v13.0/ROID-Grammar.apk) 👈👈
+### 👉👉 [ROID-Grammar.apk Download Karo](https://github.com/nkroy1531-create/Roid-server/releases/download/v14.0/ROID-Grammar.apk) 👈👈
 
 Download ke baad neeche wali guide dekh kar install karo. Sirf 2 minute lagega.
 
@@ -12,14 +12,15 @@ Download ke baad neeche wali guide dekh kar install karo. Sirf 2 minute lagega.
 ---
 
 
-**ROID** ek free Android app hai Bihar Board Class 12 ke students ke liye — English Grammar ke MCQ test, notes aur district ranking, sab ek hi app me.
+**ROID** ek free Android app hai Bihar Board Class 10 aur 12 ke students ke liye — saare subjects ke MCQ, PYQ/Model sawal, notes aur district ranking, sab ek hi app me.
 
-### App me kya hai
-- ✅ 14 grammar chapters ke MCQ test — hazaaron sawal, har baar naye, Easy / Medium / Hard
-- ✅ Hindi Grammar bhi — 16 chapters, chapter-wise MCQ, 263 asal Hindi PYQ/Model sawal, Hindi notes PDF
-- ✅ 525 asal PYQ/Model sawal (2018-2025 papers + Model Papers) aur Latest Model Paper 2027 ke sawal, alag PYQ & Model tab me
-- ✅ Har sawal ka Solution, explanation ke saath
-- ✅ Grammar Class me har chapter ke notes (30 page PDF)
+### App me kya hai (v14.0)
+- ✅ **Class 12 ke saare subjects** — Physics, Chemistry, Maths, Biology, Hindi, English
+- ✅ **Class 10 ke saare subjects** — Maths, Science, Social Science, Hindi, English, Sanskrit
+- ✅ 2020 ke baad ke **PYQ + Model Paper** sawal, chapter-wise practice, kul 10,000+ subject sawal
+- ✅ English + Hindi **Grammar** sabke liye (Class 10 ko 10th level grammar)
+- ✅ **Reels tab** — scroll karte jao, mix subjects ke MCQ aate jayenge
+- ✅ Galti Wala Khata, Roz Ka Challenge, notes PDF, har sawal ka solution
 - ✅ 3 language — **English, Hinglish aur हिन्दी (Devanagari)**
 - ✅ Apne district ki **online Ranking** aur Achievement badges
 - ✅ Bina internet ke bhi chalta hai, bilkul **FREE** hai
