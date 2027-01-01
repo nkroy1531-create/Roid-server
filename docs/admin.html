@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROID Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FFF8EE;color:#173F35}
+header{background:linear-gradient(135deg,#0E5A4C,#12876F);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{margin:0;font-size:22px}header .sub{opacity:.85;font-size:13px}
+.wrap{max-width:1200px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 18px rgba(20,80,65,.10);margin-bottom:16px}
+.btn{background:#FF7A45;color:#fff;border:0;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:700;cursor:pointer}
+.btn:active{transform:scale(.97)}.btn.ghost{background:#E7F2EE;color:#0E5A4C}.btn.danger{background:#E5484D}.btn.small{padding:7px 14px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#fff;border-radius:16px;padding:14px;box-shadow:0 4px 14px rgba(20,80,65,.08);text-align:center}
+.stat b{display:block;font-size:26px;color:#0E5A4C}.stat span{font-size:12.5px;color:#5b7a70}
+input[type=search],textarea{width:100%;padding:12px 16px;border:2px solid #DCE9E3;border-radius:999px;font-size:15px;outline:none}
+textarea{border-radius:14px;resize:vertical}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid #EDF3F0;vertical-align:middle}
+th{color:#5b7a70;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+tr:hover td{background:#FBF6EC}
+.ava{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#FFE3C2;color:#B3541E;display:inline-flex;align-items:center;justify-content:center;font-weight:800;vertical-align:middle}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700}
+.b-block{background:#FDE3E4;color:#C62F35}.b-ok{background:#E2F4EA;color:#177245}.b-warn{background:#FFF1D6;color:#9A6B00}.b-ver{background:#E7F2EE;color:#0E5A4C}
+.muted{color:#7a948a;font-size:12.5px}
+.modal{position:fixed;inset:0;background:rgba(10,40,33,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px}
+@media(min-width:640px){.modal{align-items:center}.sheet{border-radius:24px}}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;font-size:14.5px;margin:12px 0}
+.kv dt{color:#5b7a70}.kv dd{margin:0;font-weight:600;word-break:break-word}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#173F35;color:#fff;padding:12px 22px;border-radius:999px;display:none;z-index:99;font-size:14.5px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.hidden{display:none!important}
+.scrollx{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🛡️ ROID Admin</h1><div class="sub">Sirf Rikki ke liye • free GitHub Pages par</div></div>
+  <div id="who" class="sub"></div>
+</header>
+<div class="wrap">
+
+  <div id="loginCard" class="card" style="text-align:center;padding:36px 18px">
+    <div style="font-size:44px">🔐</div>
+    <h2>Admin Login</h2>
+    <p class="muted">Sirf <b>nkroy1531@gmail.com</b> se login hoga.<br>Dusra account login kare to access band rahega.</p>
+    <button class="btn" id="loginBtn">Google se Login karo</button>
+    <p id="loginErr" style="color:#C62F35;font-weight:600"></p>
+  </div>
+
+  <div id="deniedCard" class="card hidden" style="text-align:center;padding:36px 18px">
+    <div style="font-size:44px">⛔</div>
+    <h2>Access band hai</h2>
+    <p class="muted" id="deniedMsg"></p>
+    <button class="btn ghost" id="logoutBtn1">Logout</button>
+  </div>
+
+  <div id="panel" class="hidden">
+    <div class="stats" id="stats"></div>
+    <div class="card" style="margin-top:16px">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h2 style="margin:0">👥 Saare Users <span class="muted" id="countLbl"></span></h2>
+        <div class="row" style="margin:0">
+          <button class="btn ghost small" id="refreshBtn">↻ Refresh</button>
+          <button class="btn ghost small" id="logoutBtn2">Logout</button>
+        </div>
+      </div>
+      <input type="search" id="search" placeholder="🔍 Naam, school, district ya email search karo…" style="margin:12px 0">
+      <div class="scrollx"><table>
+        <thead><tr><th>#</th><th>User</th><th>Class</th><th>XP</th><th>Accuracy</th><th>Tests</th><th>Streak</th><th>Version</th><th>Last Active</th><th>Status</th></tr></thead>
+        <tbody id="tbody"><tr><td colspan="10" class="muted">Load ho raha hai…</td></tr></tbody>
+      </table></div>
+      <p class="muted">Kisi user par tap karo — warning, XP plus/minus, block, delete sab wahi milega.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, getDocs, doc, updateDoc, deleteDoc }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const ADMIN_EMAIL = "nkroy1531@gmail.com";
+const LATEST_VERSION_CODE = 16; // v15.0 — naya version aaye to ye badlo
+const app = initializeApp({
+  apiKey: "AIzaSyDhWj3tjgbcnkigjJDv7xDVqLbIpwvbLNw",
+  authDomain: "roid-app.firebaseapp.com",
+  projectId: "roid-app"
+});
+const auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+let users = [], progressById = {}, progressByEmail = {};
+
+function toast(m){ const t=$("toast"); t.textContent=m; t.style.display="block";
+  setTimeout(()=>t.style.display="none",3200); }
+function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function ago(ts){ if(!ts) return "—"; const s=(Date.now()-ts)/1000;
+  if(s<3600) return Math.max(1,Math.round(s/60))+" min pehle";
+  if(s<86400) return Math.round(s/3600)+" ghante pehle";
+  if(s<86400*30) return Math.round(s/86400)+" din pehle";
+  return new Date(ts).toLocaleDateString("en-IN"); }
+function effXp(u){ return (u.xp||0)+(u.xpAdjust||0); }
+function prog(u){ return progressById[u.id] || progressByEmail[(u.email||"").toLowerCase()] || null; }
+
+$("loginBtn").onclick = async () => {
+  $("loginErr").textContent = "";
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch(e){ $("loginErr").textContent = "Login nahi hua: " + (e.code||e.message); }
+};
+const doLogout = () => signOut(auth);
+$("logoutBtn1").onclick = doLogout; $("logoutBtn2").onclick = doLogout;
+$("refreshBtn").onclick = () => loadAll();
+$("search").oninput = () => render();
+
+onAuthStateChanged(auth, async user => {
+  $("loginCard").classList.add("hidden");
+  $("deniedCard").classList.add("hidden");
+  $("panel").classList.add("hidden");
+  if(!user){ $("loginCard").classList.remove("hidden"); $("who").textContent=""; return; }
+  $("who").textContent = user.email;
+  if((user.email||"").toLowerCase() !== ADMIN_EMAIL || !user.emailVerified){
+    $("deniedMsg").innerHTML = "Ye account (<b>"+esc(user.email)+"</b>) admin nahi hai.<br>Sirf Rikki ka account chalega.";
+    $("deniedCard").classList.remove("hidden"); return;
+  }
+  $("panel").classList.remove("hidden");
+  await loadAll();
+});
+
+async function loadAll(){
+  $("tbody").innerHTML = '<tr><td colspan="10" class="muted">Load ho raha hai…</td></tr>';
+  try{
+    const [us, ps] = await Promise.all([
+      getDocs(collection(db,"users")),
+      getDocs(collection(db,"progress")).catch(()=>({docs:[]}))
+    ]);
+    users = us.docs.map(d=>({id:d.id, ...d.data()}))
+      .sort((a,b)=>effXp(b)-effXp(a));
+    progressById = {}; progressByEmail = {};
+    ps.docs.forEach(d=>{ const p={id:d.id,...d.data()};
+      progressById[d.id]=p;
+      if(p.email) progressByEmail[p.email.toLowerCase()]=p; });
+    renderStats(); render();
+  }catch(e){
+    $("tbody").innerHTML = '<tr><td colspan="10" style="color:#C62F35">Data load nahi hua: '+esc(e.code||e.message)+'</td></tr>';
+  }
+}
+
+function renderStats(){
+  const now = Date.now();
+  const google = users.filter(u=>u.email).length;
+  const blocked = users.filter(u=>u.blocked).length;
+  const today = users.filter(u=>u.updatedAt && now-u.updatedAt < 86400000).length;
+  const week = users.filter(u=>u.updatedAt && now-u.updatedAt < 7*86400000).length;
+  const withVer = users.filter(u=>{const p=prog(u);return p&&p.appVersion;});
+  const latest = withVer.filter(u=>prog(u).appVersion>=LATEST_VERSION_CODE).length;
+  const warned = users.filter(u=>u.warningText).length;
+  const cards = [
+    [users.length,"Total Users"],[google,"Google Login wale"],
+    [today,"Aaj Active"],[week,"7 Din me Active"],
+    [blocked,"Blocked"],[warned,"Warning mile hue"],
+    [withVer.length? latest+" / "+withVer.length : "—","Latest Version par"]
+  ];
+  $("stats").innerHTML = cards.map(c=>'<div class="stat"><b>'+c[0]+'</b><span>'+c[1]+'</span></div>').join("");
+}
+
+function avatar(u,p){
+  const url = p && p.photoUrl;
+  if(url) return '<img class="ava" src="'+esc(url)+'" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<span class=ava>'+esc((u.name||"?")[0].toUpperCase())+'</span>\'">';
+  return '<span class="ava">'+esc((u.name||"?")[0].toUpperCase())+'</span>';
+}
+
+function render(){
+  const q = $("search").value.trim().toLowerCase();
+  const list = users.filter(u=>!q ||
+    [u.name,u.school,u.district,u.email].join(" ").toLowerCase().includes(q));
+  $("countLbl").textContent = "("+list.length+")";
+  $("tbody").innerHTML = list.map(u=>{
+    const rank = users.indexOf(u)+1, p = prog(u);
+    const ver = p && p.appVersion
+      ? '<span class="badge b-ver">v'+esc(p.appVersionName||p.appVersion)+'</span>'
+      : '<span class="muted">—</span>';
+    const status = u.blocked ? '<span class="badge b-block">Blocked</span>'
+      : (u.warningText ? '<span class="badge b-warn">⚠ Warning</span>'
+                       : '<span class="badge b-ok">OK</span>');
+    return '<tr data-id="'+esc(u.id)+'" style="cursor:pointer">'
+      +'<td><b>'+rank+'</b></td>'
+      +'<td>'+avatar(u,p)+' <b>'+esc(u.name||"—")+'</b><br><span class="muted">'
+      + esc(u.school||"")+(u.district?" • "+esc(u.district):"")
+      + (u.email?"<br>"+esc(u.email):"")+'</span></td>'
+      +'<td>'+esc(u.studentClass||"—")+'</td>'
+      +'<td><b>'+effXp(u).toLocaleString("en-IN")+'</b>'
+      + (u.xpAdjust?'<br><span class="muted">('+(u.xpAdjust>0?"+":"")+u.xpAdjust+' admin)</span>':"")+'</td>'
+      +'<td>'+(u.accuracy!=null?u.accuracy+"%":"—")+'</td>'
+      +'<td>'+(u.tests||0)+'</td>'
+      +'<td>'+(p&&p.streak!=null?"🔥 "+p.streak:"—")+'</td>'
+      +'<td>'+ver+'</td>'
+      +'<td>'+ago(u.updatedAt)+'</td>'
+      +'<td>'+status+'</td></tr>';
+  }).join("") || '<tr><td colspan="10" class="muted">Koi user nahi mila.</td></tr>';
+  document.querySelectorAll("#tbody tr[data-id]").forEach(tr=>{
+    tr.onclick = ()=>openUser(tr.dataset.id);
+  });
+}
+
+function openUser(id){
+  const u = users.find(x=>x.id===id); if(!u) return;
+  const p = prog(u), rank = users.indexOf(u)+1;
+  const acc = p && p.attempted ? Math.round(100*(p.correctTotal||0)/p.attempted)+"%" : null;
+  $("sheet").innerHTML =
+    '<div style="display:flex;gap:14px;align-items:center">'
+    + avatar(u,p).replace('class="ava"','class="ava" style="width:60px;height:60px;font-size:24px"')
+    + '<div><h2 style="margin:0">'+esc(u.name||"—")+'</h2>'
+    + '<div class="muted">Rank #'+rank+' • '+effXp(u).toLocaleString("en-IN")+' XP</div></div></div>'
+    + '<dl class="kv">'
+    + '<dt>Email</dt><dd>'+esc(u.email||(p&&p.email)||"— (bina login)")+'</dd>'
+    + '<dt>Google Naam</dt><dd>'+esc((p&&p.googleName)||"—")+'</dd>'
+    + '<dt>School</dt><dd>'+esc(u.school||"—")+'</dd>'
+    + '<dt>District</dt><dd>'+esc(u.district||"—")+'</dd>'
+    + '<dt>Class</dt><dd>'+esc(u.studentClass||"—")+'</dd>'
+    + '<dt>Accuracy</dt><dd>'+(u.accuracy!=null?u.accuracy+"%":"—")+(acc?" (kul "+acc+")":"")+'</dd>'
+    + '<dt>Tests</dt><dd>'+(u.tests||0)+' • Best Score '+(u.bestScore||0)+'</dd>'
+    + '<dt>Streak</dt><dd>'+(p?"🔥 "+(p.streak||0)+" din (max "+(p.maxStreak||0)+")":"—")+'</dd>'
+    + '<dt>App Version</dt><dd>'+(p&&p.appVersion?esc(p.appVersionName||("code "+p.appVersion)):"— (naye update ke baad dikhega)")+'</dd>'
+    + '<dt>Last Active</dt><dd>'+ago(u.updatedAt)+(u.updatedAt?" ("+new Date(u.updatedAt).toLocaleString("en-IN")+")":"")+'</dd>'
+    + '<dt>Status</dt><dd>'+(u.blocked?"🚫 Blocked":"✅ Active")+'</dd>'
+    + (u.warningText?'<dt>Last Warning</dt><dd>⚠ '+esc(u.warningText)+'<br><span class="muted">'+ago(u.warningAt)+'</span></dd>':"")
+    + '<dt>User ID</dt><dd class="muted" style="font-weight:400;font-size:12px">'+esc(u.id)+'</dd>'
+    + '</dl>'
+    + '<h3>⚠️ Warning bhejo</h3>'
+    + '<textarea id="warnTxt" rows="3" maxlength="500">Aapka naam nakli lag raha hai. Profile me apna asali naam likhiye, varna ranking se hataya ja sakta hai.</textarea>'
+    + '<div class="row"><button class="btn small ghost" data-preset="name">Nakli Naam</button>'
+    + '<button class="btn small ghost" data-preset="school">Nakli School</button>'
+    + '<button class="btn small" id="sendWarn">⚠️ Warning Bhejo</button></div>'
+    + '<h3>XP Plus / Minus</h3>'
+    + '<div class="row">'+[-500,-100,100,500].map(n=>'<button class="btn small ghost" data-xp="'+n+'">'+(n>0?"+":"")+n+'</button>').join("")+'</div>'
+    + '<div class="row" style="margin-top:16px">'
+    + '<button class="btn small '+(u.blocked?"":"danger")+'" id="blockBtn">'+(u.blocked?"✅ Unblock karo":"🚫 Block karo")+'</button>'
+    + '<button class="btn small danger" id="delBtn">🗑️ Delete User</button>'
+    + '<button class="btn small ghost" id="closeBtn">Band karo</button></div>';
+  $("modal").classList.add("open");
+
+  const presets = {
+    name:"Aapka naam nakli lag raha hai. Profile me apna asali naam likhiye, varna ranking se hataya ja sakta hai.",
+    school:"Aapka school naam nakli lag raha hai. Profile me apna asali school naam likhiye, varna ranking se hataya ja sakta hai."
+  };
+  document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>$("warnTxt").value=presets[b.dataset.preset]);
+  $("closeBtn").onclick = closeModal;
+  $("sendWarn").onclick = async ()=>{
+    const txt = $("warnTxt").value.trim(); if(!txt) return toast("Warning likho pehle");
+    try{ await updateDoc(doc(db,"users",u.id),{warningText:txt,warningAt:Date.now()});
+      u.warningText=txt; u.warningAt=Date.now(); toast("⚠️ Warning bhej di "+(u.name||"")+" ko");
+      closeModal(); renderStats(); render();
+    }catch(e){ toast("Warning nahi gayi: "+(e.code||e.message)); }
+  };
+  document.querySelectorAll("[data-xp]").forEach(b=>b.onclick=async ()=>{
+    const n = parseInt(b.dataset.xp), nv = (u.xpAdjust||0)+n;
+    try{ await updateDoc(doc(db,"users",u.id),{xpAdjust:nv});
+      u.xpAdjust=nv; users.sort((a,b2)=>effXp(b2)-effXp(a));
+      toast("XP "+(n>0?"+":"")+n+" ho gaya"); closeModal(); render();
+    }catch(e){ toast("XP nahi badla: "+(e.code||e.message)); }
+  });
+  $("blockBtn").onclick = async ()=>{
+    try{ await updateDoc(doc(db,"users",u.id),{blocked:!u.blocked});
+      u.blocked=!u.blocked; toast(u.blocked?"🚫 Block ho gaya":"✅ Unblock ho gaya");
+      closeModal(); renderStats(); render();
+    }catch(e){ toast("Nahi hua: "+(e.code||e.message)); }
+  };
+  $("delBtn").onclick = async ()=>{
+    if(!confirm((u.name||"Is user")+" ko hamesha ke liye delete kar dein? Ye wapas nahi aayega.")) return;
+    try{ await deleteDoc(doc(db,"users",u.id));
+      if(progressById[u.id]) await deleteDoc(doc(db,"progress",u.id)).catch(()=>{});
+      users = users.filter(x=>x.id!==u.id); toast("🗑️ Delete ho gaya");
+      closeModal(); renderStats(); render();
+    }catch(e){ toast("Delete nahi hua: "+(e.code||e.message)); }
+  };
+}
+function closeModal(){ $("modal").classList.remove("open"); }
+$("modal").onclick = e=>{ if(e.target===$("modal")) closeModal(); };
+</script>
+</body>
+</html>
